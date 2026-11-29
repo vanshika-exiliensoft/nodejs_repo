@@ -1,9 +1,7 @@
+
 module.exports = {
   branches: [
-    {
-      name: "develop",
-      prerelease: true
-    },
+    "develop",
     {
       name: "feat-docker-multicloud-deployment",
       prerelease: true

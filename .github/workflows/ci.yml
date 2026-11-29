@@ -11,6 +11,17 @@ on:
     branches:
       - develop
 
+  workflow_dispatch:
+    inputs:
+      deployment_target:
+        description: "Choose deployment cloud"
+        required: true
+        type: choice
+        default: aws
+        options:
+          - aws
+          - gcp
+
 permissions:
   contents: write
   issues: write
@@ -27,5 +38,5 @@ jobs:
     with:
       language: auto
       app_directory: .
-      version: "24"
-      deploy_to_aws: true
+      version: "22"
+      deployment_target: ${{ inputs.deployment_target || 'aws' }}

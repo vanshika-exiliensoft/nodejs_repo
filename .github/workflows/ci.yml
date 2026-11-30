@@ -1,42 +1,26 @@
-
-name: Node.js CI Pipeline
+name: Node.js CI-CD Pipeline
 
 on:
   push:
     branches:
-      - develop
-      - feat-docker-multicloud-deployment
+      - feat-floci-gcp-deployment
 
   pull_request:
     branches:
-      - develop
-
-  workflow_dispatch:
-    inputs:
-      deployment_target:
-        description: "Choose deployment cloud"
-        required: true
-        type: choice
-        default: aws
-        options:
-          - aws
-          - gcp
+      - feat-floci-gcp-deployment
 
 permissions:
   contents: write
   issues: write
   pull-requests: write
   security-events: write
-  id-token: write
 
 jobs:
-  nodejs-ci:
-    name: Run Centralized Multi-Language Pipeline
-
-    uses: vanshika-exiliensoft/Multilanguage-pipeline/.github/workflows/centralized-pipeline.yml@feat-gcp/aws-terraform
+  nodejs-pipeline:
+    uses: vanshika-exiliensoft/Multilanguage-pipeline/.github/workflows/centralized-pipeline.yml@feat-floci-gcp-deployment
 
     with:
       language: auto
       app_directory: .
       version: "22"
-      deployment_target: ${{ inputs.deployment_target || 'aws' }}
+      deployment_target: gcp
